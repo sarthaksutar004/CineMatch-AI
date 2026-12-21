@@ -1,7 +1,7 @@
-
 from flask import Flask, render_template, request, jsonify
 import pandas as pd
 import numpy as np
+from pathlib import Path
 from scipy.sparse import csr_matrix
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -11,9 +11,12 @@ app = Flask(__name__)
 
 # Load dataset and build ML models
 def load_data():
+    from pathlib import Path
 
-    movies = pd.read_csv("data/movies.csv")
-    ratings = pd.read_csv("data/ratings.csv")
+    BASE_DIR = Path(__file__).resolve().parent
+
+    movies = pd.read_csv(BASE_DIR / "data" / "movies.csv")
+    ratings = pd.read_csv(BASE_DIR / "data" / "ratings.csv")
 
     movies = movies.dropna(subset=["title", "genres"])
     movies = movies.drop_duplicates(subset=["movieId"]).reset_index(drop=True)
