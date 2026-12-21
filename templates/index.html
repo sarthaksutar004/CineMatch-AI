@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a class="brand" href="/">CINE<span>MATCH</span><small> AI</small></a>
+    <div class="nav-right">
+        <span class="status-dot"></span>
+        MACHINE LEARNING ENGINE
+    </div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-tag">YOUR PERSONAL MOVIE DISCOVERY ENGINE</div>
+
+        <h1>Find movies you'll <span>love.</span></h1>
+
+        <p>
+            Tell us what you enjoy. Our recommendation engine
+            will discover your next favourite movie.
+        </p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <span class="stat-number">{{ "{:,}".format(movie_count) }}</span>
+            <span class="stat-label">MOVIES</span>
+        </div>
+
+        <div class="stat">
+            <span class="stat-number">{{ "{:,}".format(rating_count) }}</span>
+            <span class="stat-label">USER RATINGS</span>
+        </div>
+
+        <div class="stat">
+            <span class="stat-number">03</span>
+            <span class="stat-label">ML ALGORITHMS</span>
+        </div>
+    </section>
+
+    <section class="search-panel">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">LET'S GET STARTED</span>
+                <h2>What are you in the mood for?</h2>
+            </div>
+            <span class="step-label">01 / DISCOVER</span>
+        </div>
+
+        <label for="movie">YOUR FAVOURITE MOVIE</label>
+
+        <input
+            id="movie"
+            type="text"
+            list="movie-list"
+            placeholder="Search a movie... e.g. Inception"
+            autocomplete="off"
+        >
+
+        <datalist id="movie-list"></datalist>
+
+        <div class="controls">
+
+            <div class="control-group">
+                <label for="method">RECOMMENDATION METHOD</label>
+
+                <select id="method">
+                    <option value="Hybrid">Hybrid AI</option>
+                    <option value="Content-based">Content-based</option>
+                    <option value="Collaborative">Collaborative filtering</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="count">NUMBER OF MOVIES</label>
+
+                <select id="count">
+                    <option value="5">5 movies</option>
+                    <option value="8">8 movies</option>
+                    <option value="10">10 movies</option>
+                    <option value="15">15 movies</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button id="recommend-btn">
+            <span>Find My Movies</span>
+            <span>→</span>
+        </button>
+
+        <div id="error" class="error"></div>
+
+    </section>
+
+    <section id="results-section" class="results-section hidden">
+
+        <div class="results-heading">
+            <div>
+                <span class="eyebrow">CURATED FOR YOU</span>
+                <h2>Your next watchlist.</h2>
+                <p id="results-description"></p>
+            </div>
+            <span class="result-count" id="result-count"></span>
+        </div>
+
+        <div id="results" class="movie-grid"></div>
+
+    </section>
+
+    <section class="how-section">
+        <span class="eyebrow">BEHIND THE RECOMMENDATIONS</span>
+        <h2>Powered by machine learning.</h2>
+
+        <div class="algorithm-grid">
+            <div class="algorithm">
+                <span>01</span>
+                <h3>Content-based</h3>
+                <p>Finds movies with similar genres and features using TF-IDF.</p>
+            </div>
+
+            <div class="algorithm">
+                <span>02</span>
+                <h3>Collaborative</h3>
+                <p>Discovers patterns from real user rating behaviour.</p>
+            </div>
+
+            <div class="algorithm">
+                <span>03</span>
+                <h3>Hybrid AI</h3>
+                <p>Combines both approaches to generate recommendations.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="brand">CINE<span>MATCH</span><small> AI</small></div>
+    <p>Built with Python · Flask · Scikit-learn</p>
+</footer>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
